@@ -1,0 +1,157 @@
+#set page(width: 16cm, height: 24cm, margin: 1.5cm)
+#set heading(numbering: none)
+
+#let chapter-aliases = (
+  "Технологии": (
+    label: <ch-tech>,
+    aliases: ("Технология", "Технологии", "Технологию", "Технологией", "Технологий", "Технологиям", "Технологиями", "Технологиях")
+  ),
+  "Введение": (
+    label: <ch-intro>,
+    aliases: ("Введение", "Введения", "Введению")
+  )
+)
+
+#let auto-link = text => {
+  let result = text
+  for chapter-name, data in chapter-aliases {
+    for alias in data.aliases {
+      result = result.replace(alias, link(data.label)[#alias])
+    }
+  }
+  result
+}
+
+#let nav-style = style(
+  text.size: 10pt,
+  text.weight: "medium",
+  fill: luma(95%),
+  inset: 8pt,
+  stroke: (left: blue, top: blue, bottom: blue, right: blue),
+  above: 10pt,
+  below: 10pt,
+)
+
+#let nav-link = style(
+  text.blue,
+  text.decoration: "underline",
+  text.size: 9pt,
+)
+
+#let chapter(title, alias-data) = context {
+  let label-id = alias-data.label
+  set heading(level: 1)
+  = #title #label(label-id)
+  
+  #nav-style[
+    #nav-link[link(<toc-chapters>)[Списку глав]] \
+    | #nav-link[link(<toc-subs>)[Списку глав и подглав]] \
+    | #nav-link[link(<toc-full>)[Полному оглавлению]]
+  ]
+}
+
+#let subchapter(title) = context {
+  let label-id = calc.str(<sub> + repr(title))
+  set heading(level: 2)
+  == #title #label(label-id)
+  
+  #nav-style[
+    #nav-link[link(<toc-chapters>)[Списку глав]] \
+    | #nav-link[link(<current-chapter>)[Началу главы]]
+  ]
+}
+
+#let paragraph(title) = context {
+  let label-id = calc.str(<para> + repr(title))
+  set heading(level: 3)
+  === #title #label(label-id)
+  
+  #nav-style[
+    #nav-link[link(<current-subchapter>)[Началу подглавы]] \
+    | #nav-link[link(<toc-paragraphs>)[Списку параграфов]]
+  ]
+}
+
+#pagebreak()
+#set heading(level: 1)
+= Список глав #label(toc-chapters)
+
+#outline(depth: 1, title: none)
+
+#nav-style[
+  #nav-link[link(<toc-subs>)[К списку глав и подглав]] \
+  | #nav-link[link(<toc-full>)[К полному оглавлению]]
+]
+
+#pagebreak()
+#set heading(level: 1)
+= Список глав и подглав #label(toc-subs)
+
+#outline(depth: 2, title: none)
+
+#nav-style[
+  #nav-link[link(<toc-chapters>)[К списку глав]] \
+  | #nav-link[link(<toc-full>)[К полному оглавлению]]
+]
+
+#pagebreak()
+#set heading(level: 1)
+= Полное оглавление #label(toc-full)
+
+#outline(depth: 3, title: none)
+
+#nav-style[
+  #nav-link[link(<toc-chapters>)[К списку глав]] \
+  | #nav-link[link(<toc-subs>)[К списку глав и подглав]]
+]
+
+#pagebreak()
+
+#chapter("Введение", chapter-aliases.at("Введение"))
+
+#show: auto-link
+
+В этом документе мы рассмотрим различные #Технологии, которые помогут в работе. 
+#Введение должно дать общее представление о предмете.
+
+#subchapter("Цели исследования")
+Здесь мы определяем цели нашего исследования #Технологий.
+
+#paragraph("Основные задачи")
+Конкретные задачи, связанные с изучением #Технологии.
+
+#paragraph("Методы исследования")
+Методы, которые мы применим к #Технологиям.
+
+#pagebreak()
+#chapter("Технологии", chapter-aliases.at("Технологии"))
+
+Разработка современных #Технологий требует глубоких знаний. 
+В этой #Технологии мы рассмотрим основные аспекты.
+
+#subchapter("Web-технологии")
+Современные веб-#Технологии развиваются очень быстро.
+
+#paragraph("Frontend технологии")
+Различные подходы к #Технологии фронтенд-разработки.
+(лол, фронтенд-разработчик)
+#paragraph("Backend технологии")
+Серверные #Технологии и их особенности.
+
+#subchapter("Мобильные технологии")
+#Технологии мобильной разработки.
+
+#pagebreak()
+#chapter("Заключение", (
+  label: <ch-conclusion>,
+  aliases: ("Заключение", "Заключения")
+))
+
+В #Заключение мы подводим итоги нашего исследования #Технологий. 
+Работа с #Технологиями показала их важность.
+
+#subchapter("Выводы")
+Основные выводы о развитии #Технологий.
+
+#paragraph("Перспективы")
+Будущее развитие рассмотренных #Технологий.
